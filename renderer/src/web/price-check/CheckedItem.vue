@@ -4,6 +4,8 @@
     <!-- <price-prediction v-if="showPredictedPrice" class="mb-4" :item="item" /> -->
     <!-- <price-trend v-else :item="item" :filters="itemFilters" /> -->
     <price-trend :item="item" :filters="itemFilters" />
+    <!-- 雷达版：雷达结论和「问 AI」 -->
+    <radar-panel :item="item" />
     <filters-block
       ref="filtersComponent"
       :filters="itemFilters"
@@ -77,6 +79,7 @@ import TradeBulk from "./trade/TradeBulk.vue";
 import TradeLinks from "./trade/TradeLinks.vue";
 import { apiToSatisfySearch, getTradeEndpoint } from "./trade/common";
 import PriceTrend from "./trends/PriceTrend.vue";
+import RadarPanel from "../radar/RadarPanel.vue";
 import FiltersBlock from "./filters/FiltersBlock.vue";
 import { createPresets } from "./filters/create-presets";
 import PricePrediction from "./price-prediction/PricePrediction.vue";
@@ -105,6 +108,7 @@ export default defineComponent({
     TradeBulk,
     TradeLinks,
     PriceTrend,
+    RadarPanel,
     FiltersBlock,
     FilterName,
     StackValue,

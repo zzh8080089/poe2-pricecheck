@@ -127,6 +127,7 @@
 </template>
 
 <script lang="ts">
+import { shareTradeResults } from "@/web/radar/trade-share";
 import {
   defineComponent,
   computed,
@@ -196,6 +197,8 @@ export default defineComponent({
     );
 
     const { error, searchResult, groupedResults, search } = useTradeApi();
+    // 雷达版：把已经查到的挂单交给「问 AI」用（不额外请求交易站）
+    shareTradeResults(() => props.item, searchResult, groupedResults);
 
     const showBrowser = inject<(url: string) => void>("builtin-browser")!;
 

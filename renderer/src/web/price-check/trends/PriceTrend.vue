@@ -62,11 +62,11 @@
             <div class="leading-tight">
               <i
                 v-if="priceData.change.forecast === 'down'"
-                class="fas fa-angle-double-down pr-1 text-red-600"
+                class="fas fa-angle-double-down pr-1 text-green-500"
               ></i>
               <i
                 v-if="priceData.change.forecast === 'up'"
-                class="fas fa-angle-double-up pr-1 text-green-500"
+                class="fas fa-angle-double-up pr-1 text-red-500"
               ></i>
               <span
                 v-if="priceData.change.forecast === 'const'"

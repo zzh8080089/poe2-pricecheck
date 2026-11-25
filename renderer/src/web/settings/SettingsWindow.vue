@@ -133,6 +133,7 @@ import SettingsChat from "./chat.vue";
 import SettingsGeneral from "./general.vue";
 import SettingsAbout from "./about.vue";
 import SettingsPricecheck from "../price-check/settings-price-check.vue";
+import SettingsRadar from "../radar/settings-radar.vue";
 import SettingsItemcheck from "../item-check/settings-item-check.vue";
 import SettingsHelp from "./help.vue";
 import SettingsDebug from "./debug.vue";
@@ -344,7 +345,7 @@ function menuByType(type?: string) {
     case "item-check":
       return [[SettingsItemcheck, SettingsMaps]];
     case "price-check":
-      return [[SettingsPricecheck]];
+      return [[SettingsPricecheck, SettingsRadar]];
     case "item-search":
       return [[SettingsItemSearch]];
     case "library":
@@ -353,7 +354,7 @@ function menuByType(type?: string) {
       return [
         [SettingsHotkeys, SettingsChat],
         [SettingsGeneral],
-        [SettingsPricecheck, SettingsMaps, SettingsItemcheck],
+        [SettingsPricecheck, SettingsRadar, SettingsMaps, SettingsItemcheck],
         [SettingsLeveling],
         [SettingsHelp, SettingsDebug, SettingsAbout],
       ];
