@@ -2,8 +2,12 @@
   <div class="p-2 flex flex-col h-full items-center">
     <div class="flex flex-col items-center p-2 mb-4">
       <img class="w-12 h-12" src="/images/jeweler.png" />
-      <p class="text-base">Exiled Exchange 2</p>
+      <p class="text-base">Exiled Exchange 2 · 雷达版</p>
       <p class="">{{ t("app.version", [version]) }}</p>
+      <p class="text-gray-500 text-sm text-center max-w-xs my-1">
+        在 Exiled Exchange 2（MIT 许可）上加了雷达结论和「问
+        AI」。雷达版的问题请找雷达版作者，不要报给原作者。
+      </p>
       <div class="flex gap-2">
         <a
           class="border-b"
@@ -97,11 +101,10 @@ export default defineComponent({
       const rawInfo = Host.updateInfo.value;
       switch (rawInfo.state) {
         case "initial":
+          // 雷达版不自动更新（见 main/src/AppUpdater.ts）
           return {
-            str1: t("updates.maybe_outdated"),
-            str2: t("updates.never_checked"),
-            action: checkForUpdates,
-            actionText: t("updates.check_now"),
+            str1: "雷达版不会自动更新",
+            str2: "新版本由雷达版作者打包",
           };
         case "checking-for-update":
           return { str1: t("updates.checking"), str2: t("please_wait") };

@@ -2,6 +2,9 @@ import { autoUpdater } from "electron-updater";
 import type { ServerEvents } from "./server";
 import type { UpdateInfo } from "../../ipc/types";
 
+// 雷达版不自动更新：原版的更新包会把雷达版覆盖掉。新版本由雷达版自己打包。
+const RADAR_FORK_NO_UPDATES = true;
+
 export class AppUpdater {
   private _checkedAtStartup = false;
   private _info: UpdateInfo = { state: "initial" };
@@ -24,6 +27,11 @@ export class AppUpdater {
   }
 
   constructor(private server: ServerEvents) {
+    if (RADAR_FORK_NO_UPDATES) {
+      autoUpdater.autoDownload = false;
+      this.noAutoUpdatesReason = "disabled-by-flag";
+      return;
+    }
     setInterval(this.check, 16 * 60 * 60 * 1000);
 
     this.server.onEventAnyClient("CLIENT->MAIN::user-action", ({ action }) => {
@@ -74,6 +82,7 @@ export class AppUpdater {
   }
 
   private check = async () => {
+    if (RADAR_FORK_NO_UPDATES) return;
     try {
       await autoUpdater.checkForUpdates();
     } catch {

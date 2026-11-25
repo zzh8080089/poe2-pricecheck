@@ -1,7 +1,11 @@
-publish:
-  - "github"
-productName: "Exiled Exchange 2"
+# 雷达版：不发布到原版的 GitHub，不用原版的自动更新；名字和 appId 和原版分开，两个可以同时装
+publish: null
+appId: "com.poe2radar.exiled-exchange-2-radar"
+productName: "Exiled Exchange 2 Radar"
+artifactName: "Exiled-Exchange-2-Radar-${version}-${os}-${arch}.${ext}"
 npmRebuild: false
+# 雷达版：在 Mac 上打 Windows 包不用 wine，图标和版本信息由这个脚本写（见脚本里的说明）
+afterPack: "./build/after-pack.cjs"
 files:
   - "package.json"
   - from: "dist"
@@ -12,9 +16,13 @@ files:
 extraMetadata:
   main: "main.js"
 nsis:
+  artifactName: "Exiled-Exchange-2-Radar-Setup-${version}.${ext}"
   oneClick: false
   allowToChangeInstallationDirectory: true
+portable:
+  artifactName: "Exiled-Exchange-2-Radar-${version}-portable.${ext}"
 win:
+  signAndEditExecutable: false
   target:
     - "nsis"
     - "portable"
