@@ -53,3 +53,9 @@
 | `site.js`、`site.css` | 雷达网站上的「🐟 问大肥鱼」和「带上我正在看的」 |
 | `panel.html`、`panel.js` | 侧边栏 |
 | `img/` | 神圣石、崇高石图标；`img/mascot/` 是大肥鱼的 12 张表情（和查价器里的一样） |
+
+## 致谢
+
+- 这是玩家做的非官方工具，和 Grinding Gear Games（GGG）、DeepSeek 都没有关系。
+- 大肥鱼的形象：同人二创，参考 [1190fasheqi/dafeiyu-pet](https://github.com/1190fasheqi/dafeiyu-pet)（MIT），非官方。「大肥鱼」是社区里对 DeepSeek 鲸鱼的昵称。
+- 神圣石、崇高石图标来自游戏，版权归 GGG。

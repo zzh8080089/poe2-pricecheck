@@ -200,6 +200,17 @@ ELECTRON_GET_USE_PROXY=1 GLOBAL_AGENT_HTTPS_PROXY=http://127.0.0.1:7890 node bui
 node build/pack-bundle.mjs   # 给玩家的免安装压缩包：exe + 大肥鱼语音包 + 市集插件 + 使用说明 + 许可和致谢
 ```
 
+语音包用的三个模型不在仓库里，先从 sherpa-onnx 的发布页下载，解压到 `~/models` 下面对应的文件夹（路径见 `prepare-voice.mjs` 的 `FILES`，
+脚本会逐个核对 SHA-256，对不上就停）：
+
+| 模型 | 下载（[k2-fsa/sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx/releases) 的发布） | 放到 |
+|---|---|---|
+| SenseVoice Small int8（听写） | `asr-models` 里的 `sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17.tar.bz2` | `~/models/asr/sensevoice-small-int8-2024-07-17/` |
+| ZipVoice Distill int8（念） | `tts-models` 里的 `sherpa-onnx-zipvoice-distill-int8-zh-en-emilia.tar.bz2` | `~/models/tts/zipvoice-distill-int8-zh-en-emilia/` |
+| Vocos 24 kHz（声码器） | `vocoder-models` 里的 `vocos_24khz.onnx` | `~/models/tts/vocos-24khz/` |
+
+ZipVoice 的词表会被 `prepare-voice.mjs` 改正几个读音（`LEXICON_FIXES`），大肥鱼的参考音在 `art/voice/ref/`。
+
 给玩家的压缩包是 `dist/流放大肥鱼-免安装版-<版本>.zip`：解压出来一个文件夹，里面是 `流放大肥鱼.exe`（免安装版改了名）、
 `大肥鱼语音包`、`市集插件`（浏览器里加载这个文件夹）、`使用说明.html` 和 `许可和致谢.txt`。
 使用说明的源文件在 `release/guide/`（`index.html` 和 `img/` 里的截图），打包时把图片嵌进网页，离线也能看；
