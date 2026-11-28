@@ -28,8 +28,11 @@ import {
   withRadarDefaults,
 } from "@/web/radar/defaults";
 import {
+  addPauses,
   asciiPunct,
+  clauseBreaks,
   cleanHeard,
+  findPauseSpots,
   tailCut,
   withTail,
 } from "../../../main/src/radar/voice-worker";
@@ -236,14 +239,69 @@ describe("语音进程", () => {
     expect(cleanHeard("<|zh|>。")).toBe("");
   });
 
-  it("要念的字后面接上「，好。」，中文标点换成 ZipVoice 认识的英文标点（不然不停顿）", () => {
+  it("要念的字后面接上「，好。」，中文标点换成英文标点，标点前后不留空格（多一个空格记号念得更糊）", () => {
     expect(withTail("先别卖，挂六千神圣石左右。", "，好。")).toBe(
-      "先别卖, 挂六千神圣石左右, 好.",
+      "先别卖,挂六千神圣石左右,好.",
     );
-    expect(withTail("快去看看！", "，好。")).toBe("快去看看, 好.");
+    expect(withTail("快去看看！", "，好。")).toBe("快去看看,好.");
     expect(asciiPunct("等等……你说什么？「真的」！")).toBe(
-      "等等, 你说什么? 真的!",
+      "等等,你说什么?真的!",
     );
+    // 英文单词之间的空格留着
+    expect(asciiPunct("这个 key 不对，换一个")).toBe("这个 key 不对,换一个");
+  });
+
+  it("数出每个逗号前面有几个字：句末的标点不算，连着的标点只算一处", () => {
+    expect(clauseBreaks("先别卖,再等两天,价格会回来")).toEqual({
+      before: [3, 7],
+      total: 12,
+    });
+    expect(clauseBreaks("快去看看")).toEqual({ before: [], total: 4 });
+    expect(clauseBreaks("好的,")).toEqual({ before: [], total: 2 });
+    expect(clauseBreaks("等等,,你说")).toEqual({ before: [2], total: 4 });
+  });
+
+  it("逗号处补停顿：补在逗号附近那段真的安静里，补到约 0.22 秒；没有够长的安静就不补", () => {
+    const sr = 16000;
+    const tone = (sec: number, amp: number) => {
+      const n = Math.round(sec * sr);
+      const a = new Float32Array(n);
+      for (let i = 0; i < n; i++)
+        a[i] = amp * Math.sin((2 * Math.PI * 220 * i) / sr);
+      return a;
+    };
+    const join = (...parts: Float32Array[]) => {
+      const out = new Float32Array(parts.reduce((n, p) => n + p.length, 0));
+      let at = 0;
+      for (const p of parts) {
+        out.set(p, at);
+        at += p.length;
+      }
+      return out;
+    };
+    const text = "先别卖,挂六千神圣石左右"; // 逗号在 12 个字里的第 3 个字后面
+    // 0.5 秒（「先别卖」）+ 50 毫秒的安静 + 1.5 秒
+    const speech = join(tone(0.5, 0.5), tone(0.05, 0), tone(1.5, 0.5));
+    const spots = findPauseSpots(speech, sr, text);
+    expect(spots).toHaveLength(1);
+    expect(spots[0].frame * 0.01).toBeGreaterThan(0.49);
+    expect(spots[0].frame * 0.01).toBeLessThan(0.56);
+    const out = addPauses(speech, sr, text);
+    expect((out.length - speech.length) / sr).toBeCloseTo(0.22 - 0.05, 1);
+    // 补过以后，那里一共安静了约 0.22 秒
+    let run = 0;
+    let longest = 0;
+    for (let i = 0; i < out.length; i++) {
+      run = Math.abs(out[i]) < 1e-4 ? run + 1 : 0;
+      longest = Math.max(longest, run);
+    }
+    expect(longest / sr).toBeGreaterThan(0.2);
+    // 一口气没停、或者只停了 10 毫秒：不补
+    expect(addPauses(tone(2, 0.5), sr, text)).toHaveLength(Math.round(2 * sr));
+    const blip = join(tone(0.5, 0.5), tone(0.01, 0), tone(1.5, 0.5));
+    expect(findPauseSpots(blip, sr, text)).toHaveLength(0);
+    // 没有逗号：原样返回
+    expect(addPauses(speech, sr, "先别卖挂六千神圣石左右")).toBe(speech);
   });
 
   it("在「好」前面的停顿处切掉；没有停顿就找低谷；都没有返回 -1", () => {
