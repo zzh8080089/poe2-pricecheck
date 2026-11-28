@@ -1,0 +1,117 @@
+[
+ {
+  "id": "hello1",
+  "cue": "hello",
+  "text": "大肥鱼来啦，今天也一起发财吧！"
+ },
+ {
+  "id": "hello2",
+  "cue": "hello",
+  "text": "我来上班啦，有事按住键喊我。"
+ },
+ {
+  "id": "poke1",
+  "cue": "poke",
+  "text": "哎呀呀！"
+ },
+ {
+  "id": "poke2",
+  "cue": "poke",
+  "text": "别戳我啦！"
+ },
+ {
+  "id": "poke3",
+  "cue": "poke",
+  "text": "嘿嘿，痒死啦！"
+ },
+ {
+  "id": "poke4",
+  "cue": "poke",
+  "text": "干嘛呀？"
+ },
+ {
+  "id": "poke5",
+  "cue": "poke",
+  "text": "我在呢！"
+ },
+ {
+  "id": "poke6",
+  "cue": "poke",
+  "text": "再戳要收费了哦。"
+ },
+ {
+  "id": "dizzy1",
+  "cue": "dizzy",
+  "text": "晕了晕了……"
+ },
+ {
+  "id": "dizzy2",
+  "cue": "dizzy",
+  "text": "别戳了，眼冒金星啦。"
+ },
+ {
+  "id": "nothear1",
+  "cue": "notHeard",
+  "text": "没听清，再说一遍？"
+ },
+ {
+  "id": "nothear2",
+  "cue": "notHeard",
+  "text": "嗯？刚才说什么？"
+ },
+ {
+  "id": "busy1",
+  "cue": "busy",
+  "text": "等我说完这句哦。"
+ },
+ {
+  "id": "think1",
+  "cue": "think",
+  "text": "我查查看。"
+ },
+ {
+  "id": "think2",
+  "cue": "think",
+  "text": "等我一下哦。"
+ },
+ {
+  "id": "found1",
+  "cue": "found",
+  "text": "盯着的搜索来了好货，快去看看！"
+ },
+ {
+  "id": "found2",
+  "cue": "found",
+  "text": "有好东西！快看交易站！"
+ },
+ {
+  "id": "oops1",
+  "cue": "oops",
+  "text": "糟糕，出错了。"
+ },
+ {
+  "id": "oops2",
+  "cue": "oops",
+  "text": "网络好像不太行。"
+ },
+ {
+  "id": "sleepy1",
+  "cue": "sleepy",
+  "text": "我有点困了……"
+ },
+ {
+  "id": "sleepy2",
+  "cue": "sleepy",
+  "text": "呼，我眯一会儿。"
+ },
+ {
+  "id": "shot1",
+  "cue": "shot",
+  "text": "收到啦，我看看这张图。"
+ },
+ {
+  "id": "nokey1",
+  "cue": "noKey",
+  "text": "先去设置里填好你的密钥哦。"
+ }
+]

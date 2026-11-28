@@ -1,0 +1,197 @@
+{
+ "takes": 137,
+ "passed": 116,
+ "lines": 23,
+ "chosen": {
+  "hello1": {
+   "take": "hello1__t1",
+   "heard": "大肥鱼来了,今天也一起发财吧",
+   "per": 0.077,
+   "pitch_st": 21.76,
+   "sim": 0.9773,
+   "rate": 4.93
+  },
+  "hello2": {
+   "take": "hello2__t2",
+   "heard": "我来上班啦有事按住键喊我",
+   "per": 0.0,
+   "pitch_st": 21.82,
+   "sim": 0.9738,
+   "rate": 5.32
+  },
+  "poke1": {
+   "take": "poke1__t10",
+   "heard": "哎呀呀",
+   "per": 0.0,
+   "pitch_st": 23.76,
+   "sim": 0.9477,
+   "rate": 5.56
+  },
+  "poke2": {
+   "take": "poke2__t7",
+   "heard": "别戳我啦",
+   "per": 0.0,
+   "pitch_st": 21.24,
+   "sim": 0.9633,
+   "rate": 4.97
+  },
+  "poke3": {
+   "take": "poke3__t4",
+   "heard": "嘿嘿 癢死啦",
+   "per": 0.0,
+   "pitch_st": 21.21,
+   "sim": 0.9744,
+   "rate": 4.5
+  },
+  "poke4": {
+   "take": "poke4__t3",
+   "heard": "干嘛呀",
+   "per": 0.0,
+   "pitch_st": 20.74,
+   "sim": 0.9585,
+   "rate": 4.41
+  },
+  "poke5": {
+   "take": "poke5__t5",
+   "heard": "我在呢",
+   "per": 0.0,
+   "pitch_st": 21.02,
+   "sim": 0.9678,
+   "rate": 4.35
+  },
+  "poke6": {
+   "take": "poke6__t4",
+   "heard": "再戳要收费了哦",
+   "per": 0.0,
+   "pitch_st": 21.57,
+   "sim": 0.9655,
+   "rate": 5.05
+  },
+  "dizzy1": {
+   "take": "dizzy1__t10",
+   "heard": "暈了暈了",
+   "per": 0.0,
+   "pitch_st": 19.82,
+   "sim": 0.9597,
+   "rate": 5.06
+  },
+  "dizzy2": {
+   "take": "dizzy2__t6",
+   "heard": "别戳了眼貌金星啦",
+   "per": 0.0,
+   "pitch_st": 21.01,
+   "sim": 0.9787,
+   "rate": 5.23
+  },
+  "nothear1": {
+   "take": "nothear1__t6",
+   "heard": "没听清再说一遍",
+   "per": 0.0,
+   "pitch_st": 21.25,
+   "sim": 0.9723,
+   "rate": 5.47
+  },
+  "nothear2": {
+   "take": "nothear2__t5",
+   "heard": "嗯,刚才说什么?",
+   "per": 0.0,
+   "pitch_st": 21.16,
+   "sim": 0.9776,
+   "rate": 5.0
+  },
+  "busy1": {
+   "take": "busy1__t2",
+   "heard": "等我说完这句哦",
+   "per": 0.0,
+   "pitch_st": 20.96,
+   "sim": 0.9656,
+   "rate": 5.41
+  },
+  "think1": {
+   "take": "think1__t7",
+   "heard": "我查查看",
+   "per": 0.0,
+   "pitch_st": 22.42,
+   "sim": 0.9566,
+   "rate": 4.94
+  },
+  "think2": {
+   "take": "think2__t6",
+   "heard": "等我一下哦",
+   "per": 0.0,
+   "pitch_st": 20.84,
+   "sim": 0.967,
+   "rate": 5.52
+  },
+  "found1": {
+   "take": "found1__t3",
+   "heard": "盯着的搜索来了好货快去看看",
+   "per": 0.0,
+   "pitch_st": 21.39,
+   "sim": 0.979,
+   "rate": 5.42
+  },
+  "found2": {
+   "take": "found2__t1",
+   "heard": "有好东西快看交易战",
+   "per": 0.0,
+   "pitch_st": 21.01,
+   "sim": 0.9824,
+   "rate": 5.33
+  },
+  "oops1": {
+   "take": "oops1__t1",
+   "heard": "糟糕出错了",
+   "per": 0.0,
+   "pitch_st": 19.54,
+   "sim": 0.9655,
+   "rate": 5.15
+  },
+  "oops2": {
+   "take": "oops2__t1",
+   "heard": "网络好像不太行",
+   "per": 0.0,
+   "pitch_st": 21.06,
+   "sim": 0.9827,
+   "rate": 5.56
+  },
+  "sleepy1": {
+   "take": "sleepy1__t3",
+   "heard": "我有点困了",
+   "per": 0.0,
+   "pitch_st": 22.49,
+   "sim": 0.9727,
+   "rate": 5.05
+  },
+  "sleepy2": {
+   "take": "sleepy2__t1",
+   "heard": "呼 我瞇一会儿",
+   "per": 0.0,
+   "pitch_st": 21.07,
+   "sim": 0.9683,
+   "rate": 6.25
+  },
+  "shot1": {
+   "take": "shot1__t6",
+   "heard": "收到了我看看这张图",
+   "per": 0.111,
+   "pitch_st": 21.78,
+   "sim": 0.9787,
+   "rate": 5.11
+  },
+  "nokey1": {
+   "take": "nokey1__t6",
+   "heard": "先去设置里填好你的密钥哦",
+   "per": 0.0,
+   "pitch_st": 22.3,
+   "sim": 0.984,
+   "rate": 5.5
+  }
+ },
+ "missing": [],
+ "ref_pitch_st": 19.78,
+ "pitch_mean_st": 21.36,
+ "pitch_sd_st": 0.85,
+ "pitch_span_st": 4.22,
+ "sim_mean": 0.9704
+}

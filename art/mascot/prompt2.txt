@@ -1,0 +1,24 @@
+Use your image generation tool to create exactly ONE image. Do not run shell commands and do not write code. When the image is done, reply with one short line saying it is done.
+
+The attached sheet shows our round mascot 大肥鱼 in six expressions. Draw ONE more sheet of the SAME character.
+
+Copy everything from the attached sheet except the face:
+- identical ball shape, size, pose, position, colors and line style;
+- the same hair, ahoge, maid headband, blue bow, whale-fin ears, tiny arms, tiny feet, whale tail and plain white apron.
+Only the eyes, eyebrows, mouth and blush may change.
+
+Do not draw any logo, emblem, text, symbols, sweat drops, stars or zzz floating around her. Keep everything inside her face.
+
+Layout:
+- Landscape 1536x1024, 3 columns by 2 rows with equal cells, exactly like the attached sheet.
+- The character is centered in each cell with generous padding.
+- No text labels, no numbers, no borders, no grid lines.
+- Fully transparent background.
+
+Expressions, left to right, top row then bottom row:
+1. thinking: eyes looking up and to the side, small flat "hmm" mouth;
+2. sleepy: heavy droopy half-closed eyes, small relaxed mouth;
+3. sad and worried: raised worried eyebrows, teary glossy eyes, small wavy frown;
+4. dizzy: spiral swirl eyes, wobbly open mouth;
+5. squished as if just poked: eyes squeezed shut as > <, puffed cheeks, tiny open mouth;
+6. excited: big sparkling eyes with star-shaped highlights inside the eyes, wide open happy smile, extra blush.

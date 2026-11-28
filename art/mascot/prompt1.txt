@@ -1,0 +1,32 @@
+Use your image generation tool to create exactly ONE image. Do not run shell commands and do not write code. When the image is done, reply with one short line saying it is done.
+
+The attached picture shows a community fan character called 大肥鱼: a blue whale girl in a maid outfit. Draw a NEW, simplified, ROUND mascot version of her, for a tiny desktop pet shown on top of a video game.
+
+Shape:
+- Almost a perfect ball, like a bouncy rubber ball or a mochi (团子). The head is the body.
+- Tiny stubby arms, two tiny feet at the bottom, and a small whale tail peeking out at the back right.
+
+Keep her identity:
+- long dark-navy hair fading to bright blue at the tips, one ahoge curl on top;
+- white frilly maid headband and a small blue bow on one side;
+- whale-fin ears (navy, with a white fluffy inner edge);
+- big glossy blue eyes and pink blush;
+- a navy maid dress with a white frilly apron.
+
+Do not draw any logo, emblem or text anywhere. The apron is plain white.
+
+Style: clean cel-shaded chibi sticker, bold dark-navy outlines, flat colors with one soft highlight. It must still read clearly at 96 pixels tall.
+
+Layout:
+- Landscape 1536x1024, an expression sheet of 3 columns by 2 rows with equal cells.
+- The same character in every cell: same size, same pose, same position, centered, with generous padding. Only the face changes.
+- No text labels, no numbers, no borders, no grid lines.
+- Fully transparent background. If transparency is impossible, use a flat pure #00FF00 green background with no shadows on it.
+
+Expressions, left to right, top row then bottom row:
+1. calm, gentle closed-mouth smile, eyes open;
+2. blinking: both eyes closed as soft curves, the same gentle smile;
+3. happy laughing: ^ ^ eyes, open smiling mouth;
+4. talking: eyes open, mouth open mid-word;
+5. smug teasing smirk: half-lidded eyes, one corner of the mouth up;
+6. surprised and alert: wide eyes with small pupils, small round open mouth.
