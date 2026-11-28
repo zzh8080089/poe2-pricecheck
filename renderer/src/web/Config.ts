@@ -8,7 +8,7 @@ import type { ItemCheckWidget } from "./item-check/widget";
 import type { ItemSearchWidget } from "./item-search/widget";
 import { registry as widgetRegistry } from "./overlay/widget-registry.js";
 import { LibraryWidget } from "./library/widget";
-import type { RadarConfig } from "./radar/config";
+import { withRadarDefaults, type RadarConfig } from "./radar/defaults"; // 雷达版
 
 const _config = shallowRef<Config | null>(null);
 let _lastSavedConfig: Config | null = null;
@@ -825,6 +825,27 @@ function getConfigForHost(): HostConfig {
       }
     }
   }
+  // 雷达版：和助手说话、显示 / 隐藏助手窗口、截图交给助手
+  const radar = withRadarDefaults(config.radar);
+  if (radar.assistantKey) {
+    actions.push({
+      shortcut: radar.assistantKey,
+      action: { type: "assistant", target: "open" },
+    });
+  }
+  if (radar.assistantToggleKey) {
+    actions.push({
+      shortcut: radar.assistantToggleKey,
+      // 完整版：显示 / 收起聊天窗口；迷你版：收起 / 叫出大肥鱼（都不抢游戏的焦点）
+      action: { type: "assistant", target: "visibility" },
+    });
+  }
+  if (radar.screenshotKey) {
+    actions.push({
+      shortcut: radar.screenshotKey,
+      action: { type: "assistant", target: "screenshot" },
+    });
+  }
 
   return {
     shortcuts: actions,
@@ -841,5 +862,6 @@ function getConfigForHost(): HostConfig {
     libraryOutputPath: library.libraryOutputPath,
     initialDelay: priceCheck.initialDelay,
     hideOverlayOnBlur: config.hideOverlayOnBlur,
+    talkKey: radar.talkKey, // 雷达版：按住说话
   };
 }

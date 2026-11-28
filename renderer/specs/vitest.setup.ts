@@ -16,6 +16,8 @@ vi.mock("@/web/Config", async () => {
     TipsFrequency: {
       Always: 1,
     },
+    // 雷达版：记事本、设置升级会存设置
+    saveConfig: vi.fn(),
   };
 });
 let mockConfig: Config;

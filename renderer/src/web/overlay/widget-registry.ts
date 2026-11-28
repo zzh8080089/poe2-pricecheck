@@ -12,6 +12,8 @@ import WidgetSettings from "../settings/SettingsWindow.vue";
 import WidgetXpTracker from "../leveling/WidgetXpTracker.vue";
 import WidgetNotepad from "../notepad/WidgetNotepad.vue";
 import WidgetLibrary from "../library/WidgetLibrary.vue";
+import WidgetAssistant from "../assistant/WidgetAssistant.vue"; // 雷达版：助手
+import WidgetBubble from "../assistant/WidgetBubble.vue"; // 雷达版：游戏画面上的吐槽气泡
 
 type WidgetComponent = Component & { widget: WidgetSpec };
 
@@ -37,3 +39,5 @@ registry.widgets.push(WidgetImageStrip as unknown as WidgetComponent);
 registry.widgets.push(WidgetDelveGrid as unknown as WidgetComponent);
 registry.widgets.push(WidgetNotepad as unknown as WidgetComponent);
 registry.widgets.push(WidgetLibrary as unknown as WidgetComponent);
+registry.widgets.push(WidgetAssistant as unknown as WidgetComponent); // 雷达版
+registry.widgets.push(WidgetBubble as unknown as WidgetComponent); // 雷达版

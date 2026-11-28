@@ -1,0 +1,42 @@
+publish: null
+appId: com.poe2radar.exiled-exchange-2-radar
+productName: Exiled Exchange 2 Radar
+artifactName: Exiled-Exchange-2-Radar-${version}-${os}-${arch}.${ext}
+npmRebuild: false
+afterPack: ./build/after-pack.cjs
+files:
+  - package.json
+  - from: dist
+    to: .
+    filter:
+      - main.js
+      - vision.js
+      - voice-worker.js
+  - from: ../renderer/dist
+    to: .
+extraMetadata:
+  main: main.js
+nsis:
+  artifactName: Exiled-Exchange-2-Radar-Setup-${version}.${ext}
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+portable:
+  artifactName: Exiled-Exchange-2-Radar-${version}-portable.${ext}
+win:
+  signAndEditExecutable: false
+  target:
+    - portable
+  extraResources: []
+linux:
+  target:
+    - AppImage
+mac:
+  target:
+    - target: dmg
+      arch:
+        - universal
+  identity: null
+  x64ArchFiles: '*'
+appImage:
+  executableArgs:
+    - '--sandbox'

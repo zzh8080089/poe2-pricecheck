@@ -91,6 +91,22 @@ export class OverlayWindow {
     }
   }
 
+  /**
+   * 雷达版：截图那一下让浮窗不出现在截图里（屏幕上照常显示，录屏软件平时也照常录得到），截完恢复。
+   * 用的是 Windows 的 SetWindowDisplayAffinity（Electron 的 setContentProtection）。
+   */
+  async excludeFromCapture<T>(capture: () => T): Promise<T> {
+    if (!this.window || process.platform !== "win32") return capture();
+    this.window.setContentProtection(true);
+    try {
+      // 等系统把这个设置用到下一帧画面上
+      await new Promise((resolve) => setTimeout(resolve, 100));
+      return capture();
+    } finally {
+      this.window.setContentProtection(false);
+    }
+  }
+
   assertOverlayActive = () => {
     if (!this.isInteractable) {
       this.isInteractable = true;

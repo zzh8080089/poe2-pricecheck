@@ -9,6 +9,7 @@ import { typeInChat, stashSearch } from "./text-box";
 import { WidgetAreaTracker } from "../windowing/WidgetAreaTracker";
 import { HostClipboard } from "./HostClipboard";
 import { OcrWorker } from "../vision/link-main";
+import { handleAssistantShortcut } from "../radar/assistant-shortcut"; // 雷达版
 import type { ShortcutAction } from "../../../ipc/types";
 import type { Logger } from "../RemoteLogger";
 import type { OverlayWindow } from "../windowing/OverlayWindow";
@@ -212,6 +213,15 @@ export class Shortcuts {
             });
           } else if (entry.action.type === "stash-search") {
             stashSearch(entry.action.text, this.clipboard, this.overlay);
+          } else if (entry.action.type === "assistant") {
+            // 雷达版：助手的快捷键（见 radar/assistant-shortcut.ts）
+            const { target } = entry.action;
+            if (target !== "visibility") this.areaTracker.removeListeners();
+            void handleAssistantShortcut(target, {
+              server: this.server,
+              overlay: this.overlay,
+              poeWindow: this.poeWindow,
+            });
           } else if (entry.action.type === "copy-item") {
             const { action } = entry;
 

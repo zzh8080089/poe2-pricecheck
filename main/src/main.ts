@@ -16,6 +16,9 @@ import { GameLogWatcher } from "./host-files/GameLogWatcher";
 import { HttpProxy } from "./proxy";
 import { installExtension, VUEJS_DEVTOOLS } from "electron-devtools-installer";
 import { FileWriter } from "./host-files/FileWriter";
+import { startRadarBridge } from "./radar/bridge"; // 雷达版
+import { RadarVoice, setupMicPermission } from "./radar/voice"; // 雷达版
+import { setupAssistantLook } from "./radar/assistant-capture"; // 雷达版
 
 if (!app.requestSingleInstanceLock()) {
   app.exit();
@@ -25,6 +28,8 @@ if (process.platform !== "darwin") {
   app.disableHardwareAcceleration();
 }
 app.enableSandbox();
+// 雷达版：大肥鱼说话不用先点一下浮窗（浮窗平时不接鼠标，等不到「点一下」）
+app.commandLine.appendSwitch("autoplay-policy", "no-user-gesture-required");
 let tray: AppTray;
 
 (async () => {
@@ -65,6 +70,7 @@ let tray: AppTray;
   app.on("ready", async () => {
     tray = new AppTray(eventPipe);
     const logger = new Logger(eventPipe);
+    setupMicPermission(); // 雷达版：只给浮窗开麦克风
     const gameConfig = new GameConfig(eventPipe, logger);
     const poeWindow = new GameWindow();
     const appUpdater = new AppUpdater(eventPipe);
@@ -101,9 +107,14 @@ let tray: AppTray;
           gameConfig,
           eventPipe,
         );
+        // 雷达版：大肥鱼的语音（说话键、听写、念关键的那一句）
+        const voice = new RadarVoice(eventPipe, logger, poeWindow, overlay);
+        // 雷达版：大肥鱼自己要看一眼游戏画面（玩家让它看的时候截一次）
+        setupAssistantLook(eventPipe, overlay, poeWindow);
         eventPipe.onEventAnyClient(
           "CLIENT->MAIN::update-host-config",
           (cfg) => {
+            voice.updateTalkKey(cfg.talkKey);
             overlay.updateOpts(
               cfg.overlayKey,
               cfg.windowTitle,
@@ -131,6 +142,8 @@ let tray: AppTray;
         logger.write(`info ${os.type()} ${os.release} / v${app.getVersion()}`);
         overlay.loadAppPage(port);
         tray.serverPort = port;
+        // 雷达版：给浏览器里的市集插件用的本机连接
+        startRadarBridge(eventPipe, logger);
       },
       // fixes(linux): window is black instead of transparent
       process.platform === "linux" ? 1000 : 0,

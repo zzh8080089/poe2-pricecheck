@@ -113,6 +113,7 @@ import {
   watch,
 } from "vue";
 import { useI18n } from "vue-i18n";
+import { keepLiveState } from "@/web/assistant/memory"; // 雷达版
 import {
   AppConfig,
   updateConfig,
@@ -298,6 +299,8 @@ export default defineComponent({
     return {
       t,
       save() {
+        // 雷达版：设置页改的是副本；记事本和对话摘要以现在的为准（设置页开着时大肥鱼可能刚记了新的，设置页里删的是立刻生效的）
+        keepLiveState(configClone.value!);
         updateConfig(configClone.value!);
         saveConfig();
         pushHostConfig();

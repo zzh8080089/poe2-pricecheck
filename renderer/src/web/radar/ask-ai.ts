@@ -3,6 +3,10 @@
 import type { GearEntry } from "./radar-data";
 import { ageText, fmtPct, listingChange } from "./radar-data";
 import type { TradeSnapshot } from "./trade-share";
+import {
+  describeConditions,
+  type SearchBase,
+} from "@/web/assistant/trade-search";
 
 export interface ChatMessage {
   role: "system" | "user" | "assistant";
@@ -37,14 +41,16 @@ const CURRENCY_ZH: Record<string, string> = {
 };
 
 export const SYSTEM_PROMPT = `你是《流放之路2》（Path of Exile 2）国际服的交易助手，帮玩家判断手上这件物品值多少、该怎么卖或买。
+玩家已经在查价窗口里看到了价格、挂单和雷达状态。不要复述这些数字，要给出他自己一眼看不出来的判断。
 规则：
-- 只根据下面给的数据判断：物品原文、雷达市场数据、交易站挂单、poe.ninja 参考价。数据里没有的不要编；拿不准就直说。
-- 挂单价是卖家的要价，不一定能成交；最便宜的几条里可能有压价、标错价或者离线的卖家。
+- 只根据下面给的数据判断：物品原文（含词缀等级和数值范围）、雷达市场数据、poe.ninja 参考价、交易站挂单（含对方装备的词缀）。数据里没有的不要编；拿不准就直说。
+- 重点比较玩家这件和挂单里的装备：哪条词缀更好、差在哪、数值在范围里算高还是低，据此判断它该排在第几便宜的位置。
+- 挂单价是卖家的要价，不一定能成交；最便宜的几条里可能有压价、标错价或者离线的卖家，挂了好几天还没卖掉的价格多半卖不动。
 - 雷达的涨跌已经扣掉了崇高石和神圣石之间的汇率变化。
 - 用简体中文回答，物品名和词缀照原文写。不超过 150 字，分三行：
-估价：……
+估价：……（能卖出去的价，和想快点出手的价）
 建议：……（比如现在适合卖、先别买、可以收）
-理由：……`;
+理由：……（说你看出来的东西）`;
 
 function money(amount: number, currency: string): string {
   const n = Number.isInteger(amount)
@@ -101,12 +107,15 @@ function tradeLines(trade: TradeSnapshot): string[] {
     lines.push(
       `${i + 1}. ${money(r.amount, r.currency)}${extra.length ? `（${extra.join("，")}）` : ""}`,
     );
+    if (r.props?.length) lines.push(`   属性：${r.props.join("；")}`);
+    if (r.mods?.length) lines.push(`   词缀：${r.mods.join("；")}`);
+    if (r.tags?.length) lines.push(`   标记：${r.tags.join("；")}`);
   });
   return lines;
 }
 
-/** 组装发给模型的对话。 */
-export function buildMessages(ctx: AskContext): ChatMessage[] {
+/** 这件物品的全部数据（「问 AI」和「发给助手」共用），不含提问。 */
+export function buildItemBrief(ctx: AskContext): string {
   const parts: string[] = [
     `赛季：${ctx.league || "不知道"}`,
     "物品原文（游戏里按 Ctrl+C 复制的）：",
@@ -131,11 +140,41 @@ export function buildMessages(ctx: AskContext): ChatMessage[] {
   }
   if (ctx.exPerDiv)
     parts.push(`汇率：1 神圣石 ≈ ${round(ctx.exPerDiv)} 崇高石。`);
-  parts.push("请判断这件物品大概值多少、现在该怎么办。");
+  return parts.join("\n");
+}
+
+/** 组装「问 AI」快捷操作发给模型的对话。 */
+export function buildMessages(ctx: AskContext): ChatMessage[] {
   return [
     { role: "system", content: SYSTEM_PROMPT },
-    { role: "user", content: parts.join("\n") },
+    {
+      role: "user",
+      content: `${buildItemBrief(ctx)}\n请判断这件物品大概值多少、现在该怎么办。`,
+    },
   ];
+}
+
+/**
+ * 「发给助手」：同一份数据，交给助手窗口接着聊。
+ * 带上查价窗口当时的搜索条件（编号给助手的 trade_search 用），助手可以在上面改几条再去市集搜。
+ */
+export function buildHandoff(
+  ctx: AskContext,
+  title: string,
+  search: SearchBase | null = null,
+): { title: string; text: string; search: SearchBase | null } {
+  const parts = [`【查价器发来的装备】`, buildItemBrief(ctx)];
+  const conditions = search ? describeConditions(search) : [];
+  if (conditions.length) {
+    parts.push(
+      "查价条件（要准备市集搜索时，trade_search 用这里的编号）：",
+      ...conditions,
+    );
+  }
+  parts.push(
+    "（以上是查价器自动整理的数据。玩家在查价窗口里已经看到了价格和挂单，不用复述。）",
+  );
+  return { title, text: parts.join("\n"), search };
 }
 
 export interface AskOptions {

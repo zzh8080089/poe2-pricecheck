@@ -4,8 +4,8 @@
     <!-- <price-prediction v-if="showPredictedPrice" class="mb-4" :item="item" /> -->
     <!-- <price-trend v-else :item="item" :filters="itemFilters" /> -->
     <price-trend :item="item" :filters="itemFilters" />
-    <!-- 雷达版：雷达结论和「问 AI」 -->
-    <radar-panel :item="item" />
+    <!-- 雷达版：雷达结论、「问 AI」和「发给助手」（带上搜索条件） -->
+    <radar-panel :item="item" :filters="itemFilters" :stats="itemStats" />
     <filters-block
       ref="filtersComponent"
       :filters="itemFilters"

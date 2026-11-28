@@ -1,0 +1,74 @@
+{
+ "cues": {
+  "hello": [
+   "hello1",
+   "hello2"
+  ],
+  "poke": [
+   "poke1",
+   "poke2",
+   "poke3",
+   "poke4",
+   "poke5",
+   "poke6"
+  ],
+  "dizzy": [
+   "dizzy1",
+   "dizzy2"
+  ],
+  "notHeard": [
+   "nothear1",
+   "nothear2"
+  ],
+  "busy": [
+   "busy1"
+  ],
+  "think": [
+   "think1",
+   "think2"
+  ],
+  "found": [
+   "found1",
+   "found2"
+  ],
+  "oops": [
+   "oops1",
+   "oops2"
+  ],
+  "sleepy": [
+   "sleepy1",
+   "sleepy2"
+  ],
+  "shot": [
+   "shot1"
+  ],
+  "noKey": [
+   "nokey1"
+  ]
+ },
+ "text": {
+  "hello1": "大肥鱼来啦，今天也一起发财吧！",
+  "hello2": "我来上班啦，有事按住键喊我。",
+  "poke1": "哎呀呀！",
+  "poke2": "别戳我啦！",
+  "poke3": "嘿嘿，痒死啦！",
+  "poke4": "干嘛呀？",
+  "poke5": "我在呢！",
+  "poke6": "再戳要收费了哦。",
+  "dizzy1": "晕了晕了……",
+  "dizzy2": "别戳了，眼冒金星啦。",
+  "nothear1": "没听清，再说一遍？",
+  "nothear2": "嗯？刚才说什么？",
+  "busy1": "等我说完这句哦。",
+  "think1": "我查查看。",
+  "think2": "等我一下哦。",
+  "found1": "盯着的搜索来了好货，快去看看！",
+  "found2": "有好东西！快看交易站！",
+  "oops1": "糟糕，出错了。",
+  "oops2": "网络好像不太行。",
+  "sleepy1": "我有点困了……",
+  "sleepy2": "呼，我眯一会儿。",
+  "shot1": "收到啦，我看看这张图。",
+  "nokey1": "先去设置里填好你的密钥哦。"
+ }
+}

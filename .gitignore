@@ -28,3 +28,6 @@ docs/.vitepress/dist
 docs/.vitepress/cache
 
 *.bin
+
+# 雷达版：大肥鱼语音包（模型和 sherpa-onnx 运行库，用 main/build/prepare-voice.mjs 准备）
+main/vendor/

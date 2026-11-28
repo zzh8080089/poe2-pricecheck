@@ -78,6 +78,7 @@ import { usePoeninja } from "@/web/background/Prices";
 import { useLeagues } from "@/web/background/Leagues";
 import { useClientLog } from "@/web/client-log/client-log";
 import DevWidget from "./DevWidget.vue";
+import { setupAssistantHost } from "@/web/assistant/assistant-host"; // 雷达版
 
 type WMID = Widget["wmId"];
 
@@ -332,7 +333,7 @@ export default defineComponent({
       return size.value.height * ratio;
     });
 
-    provide<WidgetManager>("wm", {
+    const wmApi: WidgetManager = {
       poePanelWidth,
       size,
       active,
@@ -343,7 +344,9 @@ export default defineComponent({
       bringToTop,
       create,
       setFlag,
-    });
+    };
+    provide<WidgetManager>("wm", wmApi);
+    setupAssistantHost(wmApi); // 雷达版：助手的快捷键和截图
 
     function handleBackgroundClick() {
       if (AppConfig().overlayAlwaysClose) {

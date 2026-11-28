@@ -25,6 +25,15 @@ const visionBuild = await esbuild.build({
   outfile: 'dist/vision.js'
 })
 
+// 雷达版：大肥鱼的语音进程（sherpa-onnx 运行时再从 resources/sherpa 读，不打包进来）
+await esbuild.build({
+  entryPoints: ['src/radar/voice-worker.ts'],
+  bundle: true,
+  minify: !isDev,
+  platform: 'node',
+  outfile: 'dist/voice-worker.js'
+})
+
 const mainContext = await esbuild.context({
   entryPoints: ['src/main.ts'],
   bundle: true,

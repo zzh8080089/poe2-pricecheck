@@ -60,6 +60,13 @@
         {{ answer ? "重新问 AI" : "问 AI" }}
       </button>
       <button v-if="asking" class="btn" @click="stop">停止</button>
+      <button
+        class="btn"
+        title="把这件装备连同挂单一起交给助手，在助手窗口里接着聊"
+        @click="toAssistant"
+      >
+        发给助手
+      </button>
       <span v-if="hint" class="text-xs text-gray-500 truncate">{{ hint }}</span>
     </div>
     <div
@@ -100,7 +107,19 @@ import {
   stateTone,
 } from "./radar-data";
 import { lastTrade } from "./trade-share";
-import { askChat, buildMessages } from "./ask-ai";
+import {
+  askChat,
+  buildHandoff,
+  buildMessages,
+  type AskContext,
+} from "./ask-ai";
+import { sendToAssistant } from "@/web/assistant/assistant-host";
+import { snapshotSearch } from "@/web/assistant/trade-search";
+import { getTradeEndpoint } from "@/web/price-check/trade/common";
+import type {
+  ItemFilters,
+  StatFilter,
+} from "@/web/price-check/filters/interfaces";
 
 const UNIT_ZH: Record<string, string> = {
   exalted: "崇高石",
@@ -113,6 +132,15 @@ export default defineComponent({
     item: {
       type: Object as PropType<ParsedItem>,
       required: true,
+    },
+    // 查价窗口的搜索条件：「发给助手」时带上，助手可以在上面改几条再去市集搜
+    filters: {
+      type: Object as PropType<ItemFilters>,
+      default: null,
+    },
+    stats: {
+      type: Array as PropType<StatFilter[]>,
+      default: null,
     },
   },
   setup(props) {
@@ -195,6 +223,38 @@ export default defineComponent({
       return `${n} ${UNIT_ZH[price.currency] ?? price.currency}`;
     }
 
+    /** 这件装备的全部数据：「问 AI」和「发给助手」共用一份。 */
+    function askContext(): AskContext {
+      return {
+        league: leagues.selectedId.value ?? "",
+        itemText: props.item.rawText,
+        isUnique: isUnique.value,
+        gear: gear.value,
+        gearLatestTs: snapshot.value?.latestTs ?? null,
+        ninjaPrice: ninjaPriceText(),
+        trade: tradeForItem.value,
+        exPerDiv:
+          ninja.xchgRateCurrency.value?.id === "exalted"
+            ? (ninja.xchgRate.value ?? null)
+            : null,
+      };
+    }
+
+    function toAssistant() {
+      const ctx = askContext();
+      const search =
+        props.filters && props.stats
+          ? snapshotSearch(
+              getTradeEndpoint(),
+              props.filters.trade.league || ctx.league,
+              props.item,
+              props.filters,
+              props.stats,
+            )
+          : null;
+      sendToAssistant(buildHandoff(ctx, props.item.info.name, search));
+    }
+
     async function ask() {
       const cfg = radarConfig();
       reset();
@@ -207,19 +267,7 @@ export default defineComponent({
       controller = ctl;
       asking.value = true;
       try {
-        const messages = buildMessages({
-          league: leagues.selectedId.value ?? "",
-          itemText: props.item.rawText,
-          isUnique: isUnique.value,
-          gear: gear.value,
-          gearLatestTs: snapshot.value?.latestTs ?? null,
-          ninjaPrice: ninjaPriceText(),
-          trade: tradeForItem.value,
-          exPerDiv:
-            ninja.xchgRateCurrency.value?.id === "exalted"
-              ? (ninja.xchgRate.value ?? null)
-              : null,
-        });
+        const messages = buildMessages(askContext());
         await askChat({
           baseUrl: cfg.aiBaseUrl,
           apiKey: cfg.aiKey,
@@ -275,6 +323,7 @@ export default defineComponent({
       hint,
       ask,
       stop,
+      toAssistant,
     };
   },
 });

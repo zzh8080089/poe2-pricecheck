@@ -1,3 +1,10 @@
+import type {
+  BridgeStatus,
+  ChatSnapshot,
+  WatchHits,
+  WatchStatusReport,
+} from "./radar"; // 雷达版
+
 export interface HostConfig {
   shortcuts: ShortcutAction[];
   restoreClipboard: boolean;
@@ -13,6 +20,8 @@ export interface HostConfig {
   libraryOutputPath: string | null;
   initialDelay: number;
   hideOverlayOnBlur: boolean;
+  /** 雷达版：按住说话的键（uiohook 的键名，或者 Mouse4 / Mouse5）；null = 不用语音输入 */
+  talkKey?: string | null;
 }
 
 export interface ShortcutAction {
@@ -43,6 +52,11 @@ export interface ShortcutAction {
         type: "paste-in-chat";
         text: string;
         send: boolean;
+      }
+    | {
+        // 雷达版：和助手说话、截一张游戏画面交给助手、显示 / 隐藏助手窗口
+        type: "assistant";
+        target: "open" | "screenshot" | "visibility";
       }
     | {
         type: "test-only";
@@ -95,7 +109,24 @@ export type IpcEvent =
   | IpcConfigChanged
   | IpcUserAction
   | IpcWriteToFile
-  | IpcReparseLog;
+  | IpcReparseLog
+  | IpcAssistantImage // 雷达版
+  | IpcAssistantAsk // 雷达版
+  | IpcAssistantReply // 雷达版
+  | IpcAssistantState // 雷达版
+  | IpcAssistantControl // 雷达版
+  | IpcWatchHits // 雷达版
+  | IpcWatchStatus // 雷达版
+  | IpcVoiceKey // 雷达版
+  | IpcVoiceAsk // 雷达版
+  | IpcVoiceHeard // 雷达版
+  | IpcVoiceSpeak // 雷达版
+  | IpcVoiceAudio // 雷达版
+  | IpcVoiceWarm // 雷达版
+  | IpcAssistantLook // 雷达版
+  | IpcAssistantLooked // 雷达版
+  | IpcBridgeStatus // 雷达版
+  | IpcBridgeStatusAsk; // 雷达版
 
 export type IpcEventPayload<
   Name extends IpcEvent["name"],
@@ -209,6 +240,99 @@ type IpcGameLog = Event<
 >;
 
 type IpcReparseLog = Event<"CLIENT->MAIN::re-parse-log">;
+
+// 雷达版：按截图快捷键后，主进程把截好的游戏画面（JPEG）交给助手；截不了就给原因
+type IpcAssistantImage = Event<
+  "MAIN->CLIENT::assistant-image",
+  | {
+      dataUrl: string;
+      width: number;
+      height: number;
+    }
+  | {
+      error: string;
+    }
+>;
+
+// 雷达版：浏览器里的市集插件通过本机连接（main/src/radar/bridge.ts）把挂单或一句话交给助手
+export interface AssistantAsk {
+  askId: string;
+  /**
+   * listing = 交易站上的一条挂单，page = 交易站这一页的结果，text = 只是一句话，
+   * radar-item = 雷达网站上正在看的一件，radar-page = 雷达网站上正在看的这一页
+   */
+  kind: "listing" | "page" | "text" | "radar-item" | "radar-page";
+  /** 显示在助手窗口里的标题，比如物品名 */
+  title: string;
+  /** 网页上的文字（玩家正在看的那几条） */
+  text: string;
+  /** 玩家的问题 */
+  question: string;
+}
+type IpcAssistantAsk = Event<"MAIN->CLIENT::assistant-ask", AssistantAsk>;
+
+// 雷达版：助手的回答（边说边更新），主进程转给市集插件
+type IpcAssistantReply = Event<
+  "CLIENT->MAIN::assistant-reply",
+  {
+    askId: string;
+    text: string;
+    done: boolean;
+    error?: string;
+  }
+>;
+
+// 雷达版：助手的对话有变化就把整段（显示用的样子）报给主进程，浏览器里的聊天窗口跟着更新
+type IpcAssistantState = Event<"CLIENT->MAIN::assistant-state", ChatSnapshot>;
+
+// 雷达版：在浏览器里点了「停止」
+type IpcAssistantControl = Event<
+  "MAIN->CLIENT::assistant-control",
+  { action: "stop" }
+>;
+
+// 雷达版：浏览器里的实时搜索页面来了新货 / 正在盯哪些搜索
+type IpcWatchHits = Event<"MAIN->CLIENT::watch-hits", WatchHits>;
+type IpcWatchStatus = Event<"MAIN->CLIENT::watch-status", WatchStatusReport>;
+
+// 雷达版：大肥鱼的语音（main/src/radar/voice.ts）。按住说话的键按下 / 松开（主程序在游戏或者浮窗在前面时才报）
+type IpcVoiceKey = Event<"MAIN->CLIENT::voice-key", { down: boolean }>;
+// 录好的一段话（16 kHz、单声道、16 位，base64）交给本机的语音识别；识别出来的字回给浮窗
+type IpcVoiceAsk = Event<
+  "CLIENT->MAIN::voice-asr",
+  { id: number; pcm: string }
+>;
+type IpcVoiceHeard = Event<
+  "MAIN->CLIENT::voice-asr",
+  { id: number; text?: string; error?: string }
+>;
+// 要大肥鱼念的一句话；念好的声音（16 位，base64）回给浮窗播放
+type IpcVoiceSpeak = Event<
+  "CLIENT->MAIN::voice-tts",
+  { id: number; text: string }
+>;
+type IpcVoiceAudio = Event<
+  "MAIN->CLIENT::voice-tts",
+  { id: number; pcm?: string; sampleRate?: number; error?: string }
+>;
+// 玩家刚发问：先把念的模型加载好（AI 还在想的时候），回答出来时就能马上念
+type IpcVoiceWarm = Event<"CLIENT->MAIN::voice-warm", Record<string, never>>;
+
+// 雷达版：大肥鱼自己要看一眼游戏画面（look_at_screen，玩家让它看的时候；或者定时任务「陪玩看屏幕」）：
+// 截一次，把图回给浮窗。glance = 定时看的：只在游戏窗口在最前面时截，图小一点，带一个灰度缩略图（sig，判断画面变没变）
+type IpcAssistantLook = Event<
+  "CLIENT->MAIN::assistant-look",
+  { id: number; glance?: boolean }
+>;
+type IpcAssistantLooked = Event<
+  "MAIN->CLIENT::assistant-look",
+  | { id: number; dataUrl: string; width: number; height: number; sig?: string }
+  | { id: number; error: string }
+>;
+
+// 雷达版：市集插件连着没有（设置页上显示）。查价器的界面启动时问一次，之后主进程有变化就报
+type IpcBridgeStatus = Event<"MAIN->CLIENT::bridge-status", BridgeStatus>;
+type IpcBridgeStatusAsk = Event<"CLIENT->MAIN::bridge-status">;
 
 type IpcUpdaterState = Event<"MAIN->CLIENT::updater-state", UpdateInfo>;
 

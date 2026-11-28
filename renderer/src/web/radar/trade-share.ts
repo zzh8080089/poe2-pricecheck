@@ -3,6 +3,8 @@
 import { shallowRef, watch, type Ref } from "vue";
 import type { ParsedItem } from "@/parser";
 import type {
+  DisplayItem,
+  DisplayItemLine,
   PricingResult,
   SearchResult,
 } from "@/web/price-check/trade/pathofexile-trade";
@@ -16,6 +18,52 @@ export interface TradeListingBrief {
   age: string;
   online: "offline" | "online" | "afk";
   instant: boolean;
+  /** 对方这件装备的属性（比如护甲、能量护盾），交易站原文（英文） */
+  props?: string[];
+  /** 对方这件装备的词缀，交易站原文（英文），带词缀等级 */
+  mods?: string[];
+  /** 已腐化、已复制这类标记 */
+  tags?: string[];
+}
+
+const MAX_MODS = 10;
+const MAX_PROPS = 4;
+
+function lineText(l: DisplayItemLine): string {
+  const text = String(l.text ?? "").trim();
+  return l.tier ? `${text} [${l.tier}]` : text;
+}
+
+/** 从交易站返回的装备里挑出给 AI 比较用的属性和词缀。 */
+export function itemSummary(d: DisplayItem | undefined): {
+  props?: string[];
+  mods?: string[];
+  tags?: string[];
+} {
+  if (!d) return {};
+  const mods = [
+    ...(d.enchantMods ?? []),
+    ...(d.runeMods ?? []),
+    ...(d.implicitMods ?? []),
+    ...(d.fracturedMods ?? []),
+    ...(d.explicitMods ?? []),
+    ...(d.desecratedMods ?? []),
+    ...(d.mutatedMods ?? []),
+    ...(d.veiledMods ?? []),
+  ]
+    .map(lineText)
+    .filter(Boolean)
+    .slice(0, MAX_MODS);
+  const props = (d.nameBlock ?? [])
+    .map(lineText)
+    .filter(Boolean)
+    .slice(0, MAX_PROPS);
+  const tags = (d.itemTags ?? []).map(lineText).filter(Boolean);
+  return {
+    props: props.length ? props : undefined,
+    mods: mods.length ? mods : undefined,
+    tags: tags.length ? tags : undefined,
+  };
 }
 
 export interface TradeSnapshot {
@@ -52,6 +100,7 @@ export function shareTradeResults(
         age: r.relativeDate,
         online: r.accountStatus,
         instant: r.isInstantBuyout,
+        ...itemSummary(r.displayItem),
       })),
     };
   });

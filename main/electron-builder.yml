@@ -10,7 +10,7 @@ files:
   - "package.json"
   - from: "dist"
     to: "."
-    filter: ["main.js", "vision.js"]
+    filter: ["main.js", "vision.js", "voice-worker.js"]
   - from: "../renderer/dist"
     to: "."
 extraMetadata:
@@ -23,6 +23,7 @@ portable:
   artifactName: "Exiled-Exchange-2-Radar-${version}-portable.${ext}"
 win:
   signAndEditExecutable: false
+  # 雷达版：用 build/pack-win.mjs 打包——安装版另外带上大肥鱼语音包，免安装版不带
   target:
     - "nsis"
     - "portable"
