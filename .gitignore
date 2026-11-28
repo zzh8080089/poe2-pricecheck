@@ -31,3 +31,6 @@ docs/.vitepress/cache
 
 # 雷达版：大肥鱼语音包（模型和 sherpa-onnx 运行库，用 main/build/prepare-voice.mjs 准备）
 main/vendor/
+
+# 雷达版：build/pack-win.mjs 打包时临时写的配置（打完就删）
+main/electron-builder.*.tmp.yml
