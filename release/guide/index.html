@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>流放大肥鱼使用说明</title>
+<style>
+/* VOICE  给玩家的上手说明：口语、短句，一步一件事
+   IDEA   游戏盒子里折着的那张快速上手说明书，由大肥鱼来讲
+   PICTURE 解压出来的文件夹画成资源管理器窗口，每样东西旁边写清楚干什么
+   COLOUR 白底；大肥鱼头发的靛蓝做头图色带，蝴蝶结的天蓝做面板，脸颊的粉色只用在「注意」
+   TYPE   系统自带的中文黑体（离线也能显示），标题用最粗的字重
+   LAYOUT 电脑上：头图左字右鱼，下面文件夹窗口占满一行，其余一栏往下；手机上全部竖排 */
+:root{--bg:#fff;--ink:#191b33;--muted:#585d7a;--band:#3340b0;--band2:#2a3596;--bandink:#fff;--panel:#eef4ff;--line:#d5dcf0;--accent:#d9466b;--keybg:#f3f5fb;--keyline:#c3cbe3;--folder:#4f8ff0;--shot:#0f1220}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1230;--ink:#e8eaff;--muted:#a7acd2;--band:#27308a;--band2:#1f2774;--panel:#181d47;--line:#2d3468;--accent:#ff7f9e;--keybg:#20265c;--keyline:#3b4384;--folder:#6aa3ff}}
+:root[data-theme=dark]{--bg:#0f1230;--ink:#e8eaff;--muted:#a7acd2;--band:#27308a;--band2:#1f2774;--panel:#181d47;--line:#2d3468;--accent:#ff7f9e;--keybg:#20265c;--keyline:#3b4384;--folder:#6aa3ff}
+:root{color-scheme:light dark}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:max(5vw,16px)}
+.top{background:var(--band);color:var(--bandink);padding-block:clamp(28px,5vw,56px) 0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+h1{font-size:clamp(36px,7vw,56px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;font-weight:800}
+.lead{font-size:19px;line-height:1.5;margin:0 0 14px;max-width:36em;text-wrap:balance}
+.does{margin:0 0 clamp(24px,4vw,40px);padding:0;list-style:none;display:grid;gap:6px}
+.does li{padding-left:18px;position:relative}
+.does li::before{content:"";position:absolute;left:0;top:.68em;width:8px;height:8px;border-radius:50%;background:#9cc9ff}
+.note{font-size:14px;opacity:.85;margin:0 0 24px}
+.fish{margin:0;display:grid;justify-items:center;align-self:end}
+.fish img{width:clamp(120px,18vw,190px);filter:drop-shadow(0 10px 0 var(--band2))}
+.say{background:#fff;color:#191b33;border-radius:14px;padding:8px 14px;font-size:15px;font-weight:600;margin-bottom:10px;position:relative;white-space:nowrap}
+.say::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:#fff}
+section{padding-block:clamp(26px,4vw,44px);border-bottom:1px solid var(--line)}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.2;margin:0 0 14px;font-weight:800}
+h2 small{font-size:15px;font-weight:600;color:var(--muted);margin-left:8px}
+p{margin:0 0 12px;max-width:44em}
+ol,ul{margin:0 0 14px;padding-left:1.4em;max-width:46em}
+li{margin-bottom:6px}
+b{font-weight:700}
+.win{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);box-shadow:0 1px 0 var(--line)}
+.bar{display:flex;gap:10px;align-items:center;background:var(--panel);padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.bar i{width:10px;height:10px;border-radius:50%;background:var(--line);display:inline-block}
+.path{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 10px;color:var(--ink);overflow-wrap:anywhere}
+.row{display:grid;grid-template-columns:44px minmax(0,15em) minmax(0,1fr);gap:12px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row .ic{width:40px;height:40px;display:grid;place-items:center}
+.row .nm{font-weight:700;overflow-wrap:anywhere}
+.row .what{color:var(--muted)}
+.row .what b{color:var(--ink)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px;margin-top:16px;padding:0;list-style:none;max-width:none}
+.rules li{background:var(--panel);border-radius:10px;padding:12px 14px;margin:0}
+.shot{margin:16px 0 0}
+.shot img{border-radius:10px;border:1px solid var(--line);background:var(--shot)}
+.shot figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.keys{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 18px;margin:4px 0 6px;align-items:baseline}
+.keys dt{white-space:nowrap;font-size:15px}
+.keys dd{margin:0}
+kbd{font:600 14px/1 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--keybg);border:1px solid var(--keyline);border-bottom-width:3px;border-radius:6px;padding:4px 8px;display:inline-block;color:var(--ink)}
+.warn{border-left:4px solid var(--accent);background:var(--panel);border-radius:0 10px 10px 0;padding:14px 16px 4px 18px;margin-top:4px}
+.warn li::marker{color:var(--accent)}
+code{background:var(--keybg);border-radius:5px;padding:1px 6px;font-size:.92em;overflow-wrap:anywhere}
+footer{padding-block:24px 40px;font-size:14px;color:var(--muted)}
+footer p{max-width:none}
+@media (max-width:600px){
+.hero{grid-template-columns:1fr}
+.fish{order:-1;justify-items:start;grid-auto-flow:column;align-items:center;gap:10px}
+.fish img{width:96px;filter:none}
+.say{order:2;white-space:normal;margin:0}
+.say::after{display:none}
+.row{grid-template-columns:40px minmax(0,1fr);gap:4px 12px}
+.row .what{grid-column:2}
+.keys{grid-template-columns:1fr;gap:2px}
+.keys dd{margin-bottom:10px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap hero">
+    <div>
+      <h1>流放大肥鱼</h1>
+      <p class="lead">《流放之路2》国际服用的查价器，带一个会看行情、会说话的 AI 助手：大肥鱼。</p>
+      <ul class="does">
+        <li>查价时直接告诉你这件在涨还是在跌、值不值得买卖（数据来自 PoE2 市场雷达）。</li>
+        <li>按住一个键跟大肥鱼说话，它帮你看装备、查行情，还会把结论念出来。</li>
+        <li>浏览器里装上市集插件，在官方交易站和雷达网站上也能和它聊，和游戏里是同一段对话。</li>
+      </ul>
+      <p class="note">这是免安装版 0.16.3-radar.13，只能在 Windows 上用。非官方工具。</p>
+    </div>
+    <figure class="fish">
+      <div class="say">解压出来，双击就能用</div>
+      <img src="img/fish.png" alt="大肥鱼" width="190" height="189">
+    </figure>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>解压出来是这样<small>四样东西放在一起</small></h2>
+    <div class="win" role="img" aria-label="解压后的文件夹：流放大肥鱼.exe、大肥鱼语音包、市集插件、使用说明.html、许可和致谢.txt">
+      <div class="bar"><i></i><i></i><i></i><span class="path">D:\流放大肥鱼</span></div>
+      <div class="row"><span class="ic"><img src="img/app.png" alt="" width="34" height="34"></span><span class="nm">流放大肥鱼.exe</span><span class="what"><b>双击打开</b>，不用安装</span></div>
+      <div class="row"><span class="ic"><svg width="38" height="30" viewBox="0 0 38 30" aria-hidden="true"><path d="M2 6a3 3 0 0 1 3-3h9l4 4h15a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="var(--folder)"/><path d="M2 11h34v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="var(--folder)" opacity=".75"/></svg></span><span class="nm">大肥鱼语音包</span><span class="what">按住说话、念回答都靠它。<b>别改名，别挪走</b></span></div>
+      <div class="row"><span class="ic"><svg width="38" height="30" viewBox="0 0 38 30" aria-hidden="true"><path d="M2 6a3 3 0 0 1 3-3h9l4 4h15a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="var(--folder)"/><path d="M2 11h34v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="var(--folder)" opacity=".75"/></svg></span><span class="nm">市集插件</span><span class="what">浏览器插件：在浏览器里<b>加载这个文件夹</b>（见下面）</span></div>
+      <div class="row"><span class="ic"><svg width="28" height="34" viewBox="0 0 28 34" aria-hidden="true"><path d="M3 1h15l8 8v22a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z" fill="var(--panel)" stroke="var(--muted)" stroke-width="1.5"/><path d="M18 1v8h8" fill="none" stroke="var(--muted)" stroke-width="1.5"/><path d="M6 17h15M6 22h15M6 27h10" stroke="var(--folder)" stroke-width="2"/></svg></span><span class="nm">使用说明.html</span><span class="what">就是这一页</span></div>
+      <div class="row"><span class="ic"><svg width="28" height="34" viewBox="0 0 28 34" aria-hidden="true"><path d="M3 1h15l8 8v22a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z" fill="var(--panel)" stroke="var(--muted)" stroke-width="1.5"/><path d="M18 1v8h8" fill="none" stroke="var(--muted)" stroke-width="1.5"/><path d="M6 17h15M6 22h15M6 27h10" stroke="var(--muted)" stroke-width="2"/></svg></span><span class="nm">许可和致谢.txt</span><span class="what">开源许可和素材来源</span></div>
+    </div>
+    <ul class="rules">
+      <li>先<b>整个解压出来</b>再用，别在压缩包里直接双击。</li>
+      <li>放在一个固定的地方，比如 <code>D:\流放大肥鱼</code>。exe 和「大肥鱼语音包」一定要在同一个文件夹里。</li>
+      <li>以后更新：换掉 exe 和「市集插件」文件夹就行，语音包一般不用换。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>第一次打开</h2>
+    <ol>
+      <li>双击「流放大肥鱼.exe」。Windows 提示「已保护你的电脑」时，点「更多信息」→「仍要运行」（程序没有签名）。</li>
+      <li>游戏的显示模式改成<b>窗口化全屏</b>，不然浮窗盖不到游戏上面。</li>
+      <li>在屏幕右下角托盘里找到它的图标，右键 → <b>Settings/League</b> 打开设置：
+        <ul>
+          <li>General 里的 Language 选成和游戏客户端一样的语言（繁体中文客户端选「繁體中文」），再选好当前赛季。</li>
+          <li>「雷达和 AI」里填你自己的 <b>DeepSeek key</b>（在 platform.deepseek.com 申请）。然后点「念一句试试」，听听大肥鱼的声音。</li>
+        </ul>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>装市集插件<small>Chrome 或 Edge</small></h2>
+    <ol>
+      <li>地址栏输入 <code>chrome://extensions</code>（Edge 是 <code>edge://extensions</code>），回车。</li>
+      <li>打开<b>开发者模式</b>（Edge 在左边，叫「开发人员模式」）。</li>
+      <li>点<b>加载未打包的扩展程序</b>（Edge 叫「加载解压缩的扩展」，旧版 Chrome 叫「加载已解压的扩展程序」），选「市集插件」文件夹。</li>
+      <li>查价器开着的时候，打开交易站或雷达网站，聊天窗口顶上显示「已连上查价器」就好了。</li>
+    </ol>
+    <figure class="shot">
+      <img src="img/ext.jpg" alt="Chrome 的扩展程序页面：右上角打开开发者模式，左上角点加载未打包的扩展程序" width="1100" height="440">
+      <figcaption>红框是要点的两个地方。装好以后，列表里会出现「流放2雷达助手（市集插件）」。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>在游戏里</h2>
+    <dl class="keys">
+      <dt><kbd>Ctrl</kbd> + <kbd>D</kbd></dt><dd>查价：鼠标指着装备按。雷达的判断在价格下面，点「问 AI」让大肥鱼说说值不值，点「发给助手」接着聊。</dd>
+      <dt>按住 <kbd>`</kbd></dt><dd>跟大肥鱼说话（数字 1 左边那个键），松开就发。它会把结论念出来。</dd>
+      <dt><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Q</kbd></dt><dd>打开助手窗口打字；再按一次回到游戏。</dd>
+      <dt><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>W</kbd></dt><dd>显示或收起助手窗口。</dd>
+      <dt><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>S</kbd></dt><dd>截一张游戏画面给大肥鱼看。</dd>
+    </dl>
+    <p>这些键都能在设置里改。按键只是告诉查价器你要做什么，它不会往游戏里按任何键。</p>
+    <figure class="shot">
+      <img src="img/pricecheck.jpg" alt="查价窗口：价格下面是雷达的判断，还有「问 AI」和「发给助手」两个按钮" width="920" height="330">
+      <figcaption>查价窗口的上半部分：价格、雷达的判断，和「问 AI」「发给助手」两个按钮。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>在浏览器里</h2>
+    <p>装好插件后，官方交易站和雷达网站的角落里会有大肥鱼的聊天窗口。在交易站上，挂单旁边有「问助手」，还能点「让大肥鱼盯着这个搜索」，新货来了它帮你看。在雷达网站上，物品详情里有「问大肥鱼」。</p>
+    <figure class="shot">
+      <img src="img/site.jpg" alt="雷达网站：左下是插件的聊天窗口，右边物品详情里有问大肥鱼按钮" width="1100" height="653">
+      <figcaption>雷达网站上：左边是插件的聊天窗口，右上角红框是「问大肥鱼」。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>要知道的几件事</h2>
+    <ul class="warn">
+      <li>AI 用的是<b>你自己的 DeepSeek key</b>，按用量从你的账户扣钱，问一次一般几分钱。key 只存在你这台电脑上；问 AI 时，装备文字和截图会发给 DeepSeek。</li>
+      <li>听写和念回答都在你电脑上完成，不联网。</li>
+      <li>关掉要在托盘图标上右键 → <b>Quit</b>。只关窗口的话它还在后台，「大肥鱼语音包」文件夹会被占着删不掉。</li>
+      <li>没声音时，在设置「雷达和 AI」里点「念一句试试」，它会说原因；更详细的记录在设置左边的「調試」（英文界面叫 Debug）。</li>
+      <li>这是玩家做的非官方工具，和 GGG、原版 Exiled Exchange 2、DeepSeek 都没有关系，有问题别去找他们。</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>基于开源的 Exiled Exchange 2（MIT 许可）。大肥鱼的形象是同人二创（参考 1190fasheqi/dafeiyu-pet，MIT），声音是原创的。语音模型用的是 SenseVoice、ZipVoice 和 Vocos，语音包只按非商用使用，详见「大肥鱼语音包/voice/NOTICE.txt」。</p>
+</footer>
+</body>
+</html>

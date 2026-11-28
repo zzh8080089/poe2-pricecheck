@@ -194,7 +194,13 @@ npm run build
 cd ../main && npm install && npm run build
 node build/prepare-voice.mjs --zip   # 大肥鱼语音包（第一次要联网下 sherpa-onnx；模型从 ~/models 克隆）
 ELECTRON_GET_USE_PROXY=1 GLOBAL_AGENT_HTTPS_PROXY=http://127.0.0.1:7890 node build/pack-win.mjs
+node build/pack-bundle.mjs   # 给玩家的免安装压缩包：exe + 大肥鱼语音包 + 市集插件 + 使用说明 + 许可和致谢
 ```
+
+给玩家的压缩包是 `dist/流放大肥鱼-免安装版-<版本>.zip`：解压出来一个文件夹，里面是 `流放大肥鱼.exe`（免安装版改了名）、
+`大肥鱼语音包`、`市集插件`（浏览器里加载这个文件夹）、`使用说明.html` 和 `许可和致谢.txt`。
+使用说明的源文件在 `release/guide/`（`index.html` 和 `img/` 里的截图），打包时把图片嵌进网页，离线也能看；
+`release/许可和致谢.txt` 打包时后面接上 `LICENSE` 原文。截图换了要重新截：插件页和雷达网站用真 Chrome（`--lang=zh-CN`）截。
 
 打好的东西在 `main/dist/`：`Exiled-Exchange-2-Radar-Setup-<版本>.exe` 是安装版（带大肥鱼语音包），`-portable.exe` 是免安装版（不带），
 `大肥鱼语音包-<版本>.zip` 给免安装版用：解压到 exe 旁边。市集插件打成 `poe2-radar-market-plugin-<插件版本>.zip`

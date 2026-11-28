@@ -1,0 +1,12 @@
+流放大肥鱼（Exiled Exchange 2 雷达版）免安装版：许可和致谢
+
+这是玩家做的非官方工具，和 Grinding Gear Games（GGG）、原版 Exiled Exchange 2、DeepSeek 都没有关系。
+
+用到的开源项目和素材：
+- Exiled Exchange 2（MIT 许可）：查价器本体。这个文件最后附了它的许可原文。
+- 大肥鱼的形象：同人二创，参考 1190fasheqi/dafeiyu-pet（MIT 许可），非官方。「大肥鱼」是社区里对 DeepSeek 鲸鱼的昵称。
+- 大肥鱼的声音：用 Qwen3-TTS 的声音设计功能原创的声音，不是哪个真人的声音。
+- 语音包里的模型（SenseVoice、ZipVoice、Vocos）和运行库（sherpa-onnx、onnxruntime）：许可见「大肥鱼语音包\voice\NOTICE.txt」。语音包只按非商用使用。
+
+下面是 Exiled Exchange 2 的许可原文。
+
