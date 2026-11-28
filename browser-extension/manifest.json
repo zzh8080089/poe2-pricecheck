@@ -1,0 +1,80 @@
+{
+  "manifest_version": 3,
+  "name": "流放2雷达助手（市集插件）",
+  "short_name": "雷达助手",
+  "version": "0.4.0",
+  "description": "流放之路2：在浏览器里和查价器（雷达版）里的大肥鱼聊天（和游戏里是同一段对话），在交易站上把挂单交给它判断、让它盯着实时搜索的新货，在雷达网站上问它正在看的物品。只读你已经看到的页面，不替你搜索。",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnt6vX5JqntGIW3USKAYkmlxN7KjTNYZFxaFLBwHp5OsZG20vmZhmLpyCIQ86RiM3c6+13Kg8Jp/8ZxqCLgARTWj8BFPmT+RrMU8Deui1bfSeosRE/leNgKLEtaaPDRSfoKAtzObIM9aYF2xybbkDpiPvSaxwdamTaXGL8/4jC4URT3hKAsc/w/ij848+hnNoO8fSK504QXfRvaMhIcy1C+QYpxazppV/AvvF6fGUP9HuHyFWOrC/9/wwoxZW8Ewht2cz11f6cayzWmrtm8zKwuri/ewmy5PNXQ07l2vxey3INA15NTb4fmjbPD72LGpp0IbvxoyRq6BD3V3ECbLOeQIDAQAB",
+  "permissions": [
+    "storage",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:41427/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.pathofexile.com/trade2/*",
+        "https://pathofexile.tw/trade2/*"
+      ],
+      "js": [
+        "chat.js",
+        "float.js",
+        "trade.js"
+      ],
+      "css": [
+        "trade.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.poe2-radar.abrdns.com/*"
+      ],
+      "js": [
+        "chat.js",
+        "float.js",
+        "site.js"
+      ],
+      "css": [
+        "site.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "img/divine.png",
+        "img/exa.png",
+        "img/mascot/*.webp"
+      ],
+      "matches": [
+        "https://www.pathofexile.com/*",
+        "https://pathofexile.tw/*",
+        "https://www.poe2-radar.abrdns.com/*"
+      ]
+    }
+  ],
+  "action": {
+    "default_title": "打开大肥鱼（侧边栏）",
+    "default_icon": {
+      "16": "icons/16.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "minimum_chrome_version": "116"
+}

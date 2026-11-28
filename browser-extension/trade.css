@@ -1,0 +1,30 @@
+/* 流放2雷达助手（市集插件）：交易站结果里的按钮和高亮。类名都以 radar- 开头，不碰交易站自己的样式。
+   聊天窗口本身在 Shadow DOM 里（样式在 chat.js 和 trade.js），不受这个文件影响。 */
+
+.radar-ask-btn {
+  display: block;
+  margin: 0 0 4px auto;
+  padding: 1px 8px;
+  border: 1px solid #3987e5;
+  border-radius: 3px;
+  background: rgba(57, 135, 229, 0.18);
+  color: #cfe2fb;
+  font: 12px/18px system-ui, "Microsoft YaHei", sans-serif;
+  cursor: pointer;
+}
+.radar-ask-btn:hover {
+  background: rgba(57, 135, 229, 0.4);
+  color: #fff;
+}
+
+/* 游戏里点了「在浏览器里看」：标出那一条挂单 */
+.radar-flash {
+  outline: 3px solid #60a5fa !important;
+  outline-offset: -3px;
+  animation: radar-flash 1s ease-in-out 3;
+}
+@keyframes radar-flash {
+  50% {
+    outline-color: #fcd34d;
+  }
+}
